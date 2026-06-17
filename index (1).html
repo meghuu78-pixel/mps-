@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MPS Studio | Mohit Poster Studio — Shop Photos &amp; Poster Designs</title>
+<meta name="description" content="MPS Studio (Mohit Poster Studio) visits local shops, takes professional photos, and turns them into ready-to-use posters and thumbnails for ₹50 per photo. Based in Bhidkui, Hodal." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231B1B3A'/%3E%3Ctext x='50' y='71' font-family='Arial' font-weight='900' font-size='58' fill='%23FFB400' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1B1B3A;
+    --indigo-soft:#2C2C56;
+    --cream:#FFF6E5;
+    --marigold:#FFB400;
+    --pink:#FF4172;
+    --teal:#1FBFAF;
+    --ink:#15152B;
+    --whatsapp:#25D366;
+
+    --font-display:'Anton', Impact, sans-serif;
+    --font-body:'Work Sans', system-ui, sans-serif;
+    --font-accent:'Caveat', cursive;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top:84px;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+  h1,h2,h3{font-family:var(--font-display); text-transform:uppercase; line-height:1.08; letter-spacing:0.5px;}
+
+  :focus-visible{outline:3px solid var(--marigold); outline-offset:3px;}
+
+  .scroll-progress{
+    position:fixed; top:0; left:0; height:4px; width:0%;
+    background:linear-gradient(90deg, var(--marigold), var(--pink), var(--teal));
+    z-index:300; transition:width .12s ease-out;
+  }
+
+  .container{max-width:1180px; margin:0 auto; padding-inline:24px;}
+
+  .eyebrow{
+    display:inline-block;
+    font-weight:800; text-transform:uppercase; letter-spacing:4px;
+    font-size:0.78rem; color:var(--pink); margin-bottom:14px;
+  }
+  .bg-indigo .eyebrow, .bg-indigo-soft .eyebrow{color:var(--marigold);}
+
+  .section-head{max-width:640px; margin:0 auto 52px; text-align:center;}
+  .section-head h2{font-size:clamp(2rem, 4.5vw, 3rem);}
+  .section-head p{margin-top:14px; font-size:1.05rem; opacity:0.85;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px; border-radius:999px;
+    font-weight:800; font-size:0.95rem; letter-spacing:0.5px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-whatsapp{background:var(--whatsapp); color:#fff; box-shadow:0 8px 22px rgba(37,211,102,.35);}
+  .btn-whatsapp:hover{box-shadow:0 12px 28px rgba(37,211,102,.5);}
+  .btn-outline{border:2px solid var(--cream); color:var(--cream);}
+  .btn-outline:hover{background:var(--cream); color:var(--indigo);}
+  .btn-dark-outline{border:2px solid var(--ink); color:var(--ink);}
+  .btn-dark-outline:hover{background:var(--ink); color:var(--cream);}
+  .btn svg{width:20px; height:20px; flex-shrink:0;}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal.d1{transition-delay:.08s;}
+  .reveal.d2{transition-delay:.16s;}
+  .reveal.d3{transition-delay:.24s;}
+  .reveal.d4{transition-delay:.32s;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+
+  /* ---------- Header / Nav ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,246,229,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .logo{display:flex; flex-direction:column; line-height:1;}
+  .logo .mark{font-family:var(--font-display); font-size:1.7rem; letter-spacing:3px; color:var(--ink);}
+  .logo .sub{font-size:0.62rem; letter-spacing:3px; font-weight:700; color:var(--pink); text-transform:uppercase; margin-top:2px;}
+
+  .nav-links{display:flex; align-items:center; gap:30px;}
+  .nav-links a{font-weight:700; font-size:0.92rem; transition:color .15s ease;}
+  .nav-links a:hover{color:var(--pink);}
+
+  .nav-cta.btn{padding:10px 20px; font-size:0.85rem;}
+
+  .nav-toggle{display:none; flex-direction:column; gap:5px; padding:8px;}
+  .nav-toggle span{width:24px; height:3px; background:var(--ink); border-radius:2px;}
+
+  @media (max-width:900px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--cream); border-bottom:2px solid var(--ink);
+      flex-direction:column; align-items:flex-start; gap:18px;
+      padding:24px; transform:translateY(-12px); opacity:0; pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    .nav-links.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+    .nav-toggle{display:flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; background:var(--indigo); color:var(--cream);
+    padding:90px 0 110px; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0; z-index:2;
+    background-image:radial-gradient(circle, rgba(255,255,255,.05) 1.5px, transparent 1.5px);
+    background-size:18px 18px;
+    pointer-events:none;
+  }
+  .hero-glow{
+    position:absolute; inset:-20% -10%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 22% 28%, rgba(255,180,0,.38), transparent 42%),
+      radial-gradient(circle at 82% 72%, rgba(31,191,175,.32), transparent 46%),
+      radial-gradient(circle at 60% 12%, rgba(255,65,114,.28), transparent 38%);
+    filter:blur(60px);
+    animation:glow-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes glow-drift{
+    0%{transform:translate(0,0) scale(1);}
+    100%{transform:translate(-3%,3%) scale(1.08);}
+  }
+  .hero-inner{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:1.25fr 0.9fr; gap:48px; align-items:center;
+  }
+  .hero h1{font-size:clamp(2.5rem, 6.5vw, 4.6rem);}
+  .hero h1 .accent{color:var(--marigold);}
+  .hero p.lead{margin-top:22px; font-size:1.12rem; max-width:520px; opacity:0.92;}
+  .hero-ctas{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;}
+
+  .hero-visual{position:relative; display:flex; align-items:center; justify-content:center; min-height:300px;}
+  .price-sticker{
+    position:relative; width:190px; height:190px; border-radius:50%;
+    background:var(--pink); border:4px dashed var(--cream);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-10deg); box-shadow:0 18px 44px rgba(0,0,0,.35);
+    animation:float 6s ease-in-out infinite; text-align:center;
+  }
+  .price-sticker .amount{font-family:var(--font-display); font-size:2.7rem; line-height:1;}
+  .price-sticker .label{font-size:0.72rem; letter-spacing:3px; font-weight:800; margin-top:6px;}
+  .price-sticker .only{font-family:var(--font-accent); font-size:1.25rem; margin-top:6px; color:var(--marigold);}
+
+  .hero-dot{position:absolute; border-radius:50%;}
+  .dot1{width:18px; height:18px; background:var(--teal); top:8%; left:8%;}
+  .dot2{width:30px; height:30px; background:var(--marigold); bottom:14%; left:4%; opacity:.7;}
+  .dot3{width:14px; height:14px; background:var(--cream); top:18%; right:6%; opacity:.5;}
+
+  .hero-note{
+    position:absolute; bottom:-8px; right:6%;
+    font-family:var(--font-accent); font-size:1.3rem; color:var(--cream);
+    transform:rotate(-6deg); text-align:center;
+  }
+  .hero-note svg{width:60px; margin:0 auto -6px; opacity:.8;}
+
+  @keyframes float{
+    0%,100%{transform:rotate(-10deg) translateY(0);}
+    50%{transform:rotate(-6deg) translateY(-12px);}
+  }
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr; text-align:center;}
+    .hero p.lead{margin-inline:auto;}
+    .hero-ctas{justify-content:center;}
+    .hero-visual{margin-top:20px;}
+    .hero-note{position:static; margin-top:18px; transform:none;}
+  }
+
+  /* ---------- Marquee ticker ---------- */
+  .marquee{
+    background:var(--marigold); color:var(--ink);
+    border-top:4px solid var(--ink); border-bottom:4px solid var(--ink);
+    overflow:hidden; padding:14px 0;
+  }
+  .marquee-track{
+    display:flex; align-items:center; gap:36px; width:max-content; white-space:nowrap;
+    font-family:var(--font-display); font-size:clamp(0.95rem, 2.2vw, 1.35rem);
+    letter-spacing:2px; animation:marquee-scroll 28s linear infinite;
+  }
+  .marquee-track .sep{color:var(--pink); font-size:0.9em;}
+  @keyframes marquee-scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+  }
+
+  /* ---------- Compare (signature) ---------- */
+  .compare-section{padding:100px 0; background:var(--cream);}
+  .compare-wrap{
+    position:relative; max-width:760px; margin:0 auto;
+    aspect-ratio:600/400; border-radius:18px; overflow:hidden;
+    border:4px solid var(--ink); box-shadow:0 20px 50px rgba(27,27,58,.18);
+  }
+  .compare-before, .compare-after{position:absolute; inset:0;}
+  .compare-before svg, .compare-after svg{width:100%; height:100%;}
+  .compare-after{clip-path:inset(0 50% 0 0);}
+  .compare-handle{
+    position:absolute; top:0; bottom:0; left:50%; width:4px;
+    background:var(--cream); transform:translateX(-50%); pointer-events:none;
+  }
+  .compare-handle::after{
+    content:'\2194'; position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:46px; height:46px; border-radius:50%;
+    background:var(--cream); color:var(--ink); border:3px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem; font-weight:800;
+  }
+  .compare-range{
+    position:absolute; inset:0; width:100%; height:100%;
+    margin:0; opacity:0; cursor:ew-resize;
+    -webkit-appearance:none; appearance:none; background:transparent;
+  }
+  .compare-tag{
+    position:absolute; top:14px; z-index:2; pointer-events:none;
+    font-family:var(--font-display); font-size:0.8rem; letter-spacing:2px;
+    padding:6px 14px; border-radius:6px; color:var(--cream); background:var(--ink);
+  }
+  .compare-tag.before{left:14px;}
+  .compare-tag.after{right:14px; background:var(--pink);}
+
+  .compare-caption{
+    max-width:560px; margin:24px auto 0; text-align:center;
+    font-family:var(--font-accent); font-size:1.25rem; color:var(--indigo);
+  }
+
+  /* ---------- Services ---------- */
+  .services{padding:100px 0; background:var(--cream);}
+  .service-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:24px;
+  }
+  .service-card{
+    border-radius:18px; padding:32px; display:flex; flex-direction:column; gap:14px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover{transform:translateY(-6px) rotate(-1deg); box-shadow:0 16px 34px rgba(27,27,58,.18);}
+  .service-card .icon{
+    width:48px; height:48px; padding:10px; border-radius:12px;
+    background:rgba(255,255,255,.18);
+  }
+  .service-card.c-marigold{background:var(--marigold); color:var(--ink);}
+  .service-card.c-marigold .icon{background:rgba(21,21,43,.1);}
+  .service-card.c-pink{background:var(--pink); color:var(--cream);}
+  .service-card.c-teal{background:var(--teal); color:var(--cream);}
+  .service-card.c-indigo{background:var(--indigo-soft); color:var(--cream);}
+  .service-card h3{font-size:1.3rem;}
+  .service-card p{font-size:0.95rem; opacity:0.92;}
+
+  /* ---------- How it works ---------- */
+  .process{padding:100px 0; background:var(--indigo); color:var(--cream);}
+  .process .section-head p{opacity:0.8;}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  .step .num{
+    font-family:var(--font-display); font-size:3.6rem; color:transparent;
+    -webkit-text-stroke:2px var(--marigold);
+    text-stroke:2px var(--marigold);
+  }
+  @supports not ((-webkit-text-stroke: 1px black)){
+    .step .num{color:var(--marigold);}
+  }
+  .step h3{font-size:1.35rem; margin-top:6px;}
+  .step p{margin-top:8px; font-size:0.96rem; opacity:0.85;}
+
+  @media (max-width:900px){
+    .steps{grid-template-columns:1fr; gap:40px;}
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{padding:100px 0; background:var(--cream);}
+  .gallery-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:28px;}
+  .gallery-card{
+    border:2px solid var(--ink); border-radius:18px; overflow:hidden;
+    background:var(--cream); transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .gallery-card:hover{transform:translateY(-6px) rotate(0.6deg); box-shadow:0 16px 34px rgba(27,27,58,.18);}
+  .gallery-art svg{width:100%; height:auto; display:block;}
+  .gallery-card .content{padding:20px 22px 24px;}
+  .gallery-card h3{font-size:1.15rem; margin-bottom:6px;}
+  .gallery-card p{font-size:0.92rem; opacity:0.75;}
+
+  /* ---------- Why strip ---------- */
+  .why{padding:80px 0; background:var(--indigo-soft); color:var(--cream);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  .why-item h3{font-size:1.05rem; color:var(--marigold); margin-bottom:8px; letter-spacing:1px;}
+  .why-item p{font-size:0.92rem; opacity:0.85;}
+
+  @media (max-width:900px){
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .why-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Pricing ---------- */
+  .pricing{padding:100px 0; background:var(--cream);}
+  .pricing-card{
+    background:var(--indigo); color:var(--cream); border-radius:24px;
+    padding:48px; display:grid; grid-template-columns:0.85fr 1.15fr; gap:48px; align-items:center;
+  }
+  .pricing-sticker{
+    width:220px; height:220px; border-radius:50%; margin:0 auto;
+    background:var(--marigold); color:var(--ink);
+    border:4px dashed var(--indigo);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-6deg); text-align:center;
+  }
+  .pricing-sticker .amount{font-family:var(--font-display); font-size:3.4rem; line-height:1;}
+  .pricing-sticker .label{font-size:0.8rem; letter-spacing:3px; font-weight:800; margin-top:8px;}
+
+  .pricing-list{display:flex; flex-direction:column; gap:16px; margin-bottom:28px;}
+  .pricing-list li{display:flex; align-items:flex-start; gap:12px; font-size:1rem;}
+  .pricing-list svg{width:22px; height:22px; flex-shrink:0; margin-top:2px; color:var(--teal);}
+  .pricing-note{font-size:0.92rem; opacity:0.78; margin-bottom:24px;}
+
+  @media (max-width:900px){
+    .pricing-card{grid-template-columns:1fr; padding:36px 28px; text-align:center;}
+    .pricing-list{align-items:center;}
+    .pricing-list li{text-align:left;}
+  }
+
+  /* ---------- About / Meet Mohit ---------- */
+  .about{padding:90px 0; background:var(--cream);}
+  .about-inner{display:flex; align-items:center; gap:40px;}
+  .about-avatar{width:140px; height:140px; flex-shrink:0;}
+  .about-text h2{font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:14px;}
+  .about-text p{font-size:1rem; opacity:0.85; max-width:560px;}
+
+  @media (max-width:700px){
+    .about-inner{flex-direction:column; text-align:center;}
+    .about-text p{margin-inline:auto;}
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{padding:100px 0; background:var(--indigo); color:var(--cream); text-align:center;}
+  .contact h2{font-size:clamp(2rem,5vw,3.2rem);}
+  .contact p.lead{margin:18px auto 36px; max-width:520px; font-size:1.05rem; opacity:0.9;}
+  .contact-info{
+    margin-top:40px; display:flex; flex-wrap:wrap; justify-content:center; gap:32px;
+    font-size:0.95rem;
+  }
+  .contact-info .item{display:flex; align-items:center; gap:10px; opacity:0.92;}
+  .contact-info svg{width:22px; height:22px; color:var(--marigold);}
+
+  /* ---------- Footer ---------- */
+  .footer{
+    background:var(--ink); color:var(--cream); padding:36px 0;
+  }
+  .footer-inner{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .footer .logo .mark{color:var(--cream);}
+  .footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .footer-links a{font-size:0.88rem; font-weight:600; opacity:0.85;}
+  .footer-links a:hover{opacity:1; color:var(--marigold);}
+  .footer-copy{font-size:0.8rem; opacity:0.6; width:100%; margin-top:18px;}
+
+  /* ---------- Floating WhatsApp button ---------- */
+  .float-btn{
+    position:fixed; bottom:22px; right:22px; z-index:200;
+    width:60px; height:60px; border-radius:50%;
+    background:var(--whatsapp); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(37,211,102,.45);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .float-btn svg{width:28px; height:28px;}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 8px 24px rgba(37,211,102,.45);}
+    50%{box-shadow:0 8px 36px rgba(37,211,102,.75);}
+  }
+
+  /* ---------- Misc ---------- */
+  .placeholder-flag{
+    background:rgba(255,180,0,.15); border:1px dashed var(--marigold);
+    border-radius:8px; padding:2px 8px; font-size:0.78rem; font-weight:700;
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <span class="mark">MPS STUDIO</span>
+      <span class="sub">Mohit Poster Studio</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/919802402401?text=Hi%20Mohit!%20I%27d%20like%20to%20book%20a%20shop%20photo%20shoot." target="_blank" rel="noopener" class="btn btn-whatsapp nav-cta">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2H14l-6 5v-5H6a2 2 0 0 1 -2-2V10a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="20" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>
+        Chat on WhatsApp
+      </a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero bg-indigo" id="home">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">Mohit Poster Studio · Bhidkui, Hodal</p>
+      <h1>EK PHOTO. <span class="accent">PURA IMPACT.</span></h1>
+      <p class="lead">
+        MPS Studio comes to your shop, takes a clean professional photo, and turns it into a
+        ready-to-use poster or thumbnail for Instagram, WhatsApp Status, Facebook and your shop
+        signboard — for just ₹50 per photo.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/919802402401?text=Hi%20Mohit!%20I%27d%20like%20to%20book%20a%20shop%20photo%20shoot." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2H14l-6 5v-5H6a2 2 0 0 1 -2-2V10a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="20" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>
+          Book on WhatsApp
+        </a>
+        <a href="#difference" class="btn btn-outline">See the difference</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <span class="hero-dot dot1"></span>
+      <span class="hero-dot dot2"></span>
+      <span class="hero-dot dot3"></span>
+      <div class="price-sticker">
+        <span class="amount">₹50</span>
+        <span class="label">PER PHOTO</span>
+        <span class="only">sirf ₹50 mein!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE TICKER ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>₹50 PER PHOTO</span><span class="sep">✦</span>
+    <span>SHOP PHOTO SHOOTS</span><span class="sep">✦</span>
+    <span>POSTER DESIGNS</span><span class="sep">✦</span>
+    <span>SOCIAL MEDIA THUMBNAILS</span><span class="sep">✦</span>
+    <span>SAME-DAY DELIVERY</span><span class="sep">✦</span>
+    <span>HODAL &amp; NEARBY VILLAGES</span><span class="sep">✦</span>
+    <span>₹50 PER PHOTO</span><span class="sep">✦</span>
+    <span>SHOP PHOTO SHOOTS</span><span class="sep">✦</span>
+    <span>POSTER DESIGNS</span><span class="sep">✦</span>
+    <span>SOCIAL MEDIA THUMBNAILS</span><span class="sep">✦</span>
+    <span>SAME-DAY DELIVERY</span><span class="sep">✦</span>
+    <span>HODAL &amp; NEARBY VILLAGES</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ============ BEFORE / AFTER (SIGNATURE) ============ -->
+<section class="compare-section" id="difference">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">The MPS Difference</p>
+      <h2>Same Shop. New Story.</h2>
+      <p>Drag the slider — this is what one photo and one design can do.</p>
+    </div>
+
+    <div class="compare-wrap reveal">
+      <span class="compare-tag before">BEFORE</span>
+      <span class="compare-tag after">AFTER</span>
+
+      <!-- BEFORE illustration -->
+      <div class="compare-before">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="vigB" cx="50%" cy="45%" r="75%">
+              <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="600" height="210" fill="#C7CCD4"/>
+          <rect x="0" y="210" width="600" height="190" fill="#AEB2B9"/>
+          <rect x="50" y="60" width="500" height="260" fill="#DAD2C3"/>
+          <rect x="50" y="50" width="500" height="12" fill="#C2B9A8"/>
+          <rect x="80" y="68" width="440" height="56" fill="#ECE7DC" stroke="#BDB4A2" stroke-width="2"/>
+          <text x="300" y="105" font-family="Anton, sans-serif" font-size="26" fill="#A39C8E" text-anchor="middle" letter-spacing="3">GENERAL STORE</text>
+          <rect x="90" y="200" width="420" height="120" fill="#9A9A9A"/>
+          <g stroke="#888888" stroke-width="2">
+            <line x1="90" y1="215" x2="510" y2="215"/>
+            <line x1="90" y1="230" x2="510" y2="230"/>
+            <line x1="90" y1="245" x2="510" y2="245"/>
+            <line x1="90" y1="260" x2="510" y2="260"/>
+            <line x1="90" y1="275" x2="510" y2="275"/>
+            <line x1="90" y1="290" x2="510" y2="290"/>
+            <line x1="90" y1="305" x2="510" y2="305"/>
+          </g>
+          <rect x="0" y="0" width="600" height="400" fill="url(#vigB)"/>
+        </svg>
+      </div>
+
+      <!-- AFTER illustration -->
+      <div class="compare-after" id="compareAfter">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFD166"/>
+              <stop offset="100%" stop-color="#FF4172"/>
+            </linearGradient>
+            <radialGradient id="sunA" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF6E5" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#FFF6E5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="600" height="210" fill="url(#skyA)"/>
+          <circle cx="500" cy="70" r="100" fill="url(#sunA)"/>
+          <rect x="0" y="210" width="600" height="190" fill="#1B1B3A"/>
+          <rect x="50" y="60" width="500" height="260" fill="#FFF6E5"/>
+          <rect x="50" y="50" width="500" height="12" fill="#FF4172"/>
+          <rect x="80" y="68" width="440" height="56" fill="#FF4172" rx="6"/>
+          <rect x="80" y="120" width="440" height="6" fill="#FFB400"/>
+          <text x="300" y="106" font-family="Anton, sans-serif" font-size="27" fill="#FFF6E5" text-anchor="middle" letter-spacing="2">SHARMA GENERAL STORE</text>
+          <rect x="90" y="200" width="420" height="120" fill="#1FBFAF"/>
+          <g>
+            <rect x="110" y="220" width="40" height="80" fill="#FFB400" rx="4"/>
+            <rect x="160" y="240" width="40" height="60" fill="#FF4172" rx="4"/>
+            <circle cx="240" cy="262" r="28" fill="#FFF6E5"/>
+            <rect x="290" y="230" width="50" height="70" fill="#1B1B3A" rx="4"/>
+            <circle cx="380" cy="265" r="25" fill="#FFB400"/>
+            <rect x="430" y="225" width="45" height="75" fill="#FFF6E5" rx="4"/>
+            <rect x="485" y="250" width="35" height="50" fill="#FF4172" rx="4"/>
+          </g>
+          <g transform="translate(40,36) rotate(-12)">
+            <rect x="-10" y="-15" width="120" height="34" fill="#1FBFAF"/>
+            <text x="50" y="8" font-family="Anton, sans-serif" font-size="20" fill="#FFF6E5" text-anchor="middle" letter-spacing="2">OPEN</text>
+          </g>
+          <g transform="translate(536,340) rotate(8)">
+            <circle r="50" fill="#FFB400" stroke="#FFF6E5" stroke-width="4" stroke-dasharray="6 6"/>
+            <text y="-4" font-family="Anton, sans-serif" font-size="22" fill="#1B1B3A" text-anchor="middle">₹50</text>
+            <text y="18" font-family="Work Sans, sans-serif" font-size="11" fill="#1B1B3A" text-anchor="middle" font-weight="700">POSTER</text>
+          </g>
+          <g stroke="#FFF6E5" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85">
+            <path d="M20,20 L20,52 M20,20 L52,20"/>
+            <path d="M580,20 L580,52 M580,20 L548,20"/>
+            <path d="M20,380 L20,348 M20,380 L52,380"/>
+            <path d="M580,380 L580,348 M580,380 L548,380"/>
+          </g>
+          <text x="40" y="394" font-family="Anton, sans-serif" font-size="14" fill="#FFF6E5" opacity="0.55" letter-spacing="2">MPS STUDIO</text>
+        </svg>
+      </div>
+
+      <div class="compare-handle" id="compareHandle"></div>
+      <input type="range" class="compare-range" id="compareRange" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+    </div>
+
+    <p class="compare-caption reveal">This is just a sample — your shop's name, colours and offers go exactly where you want them.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What's Included</p>
+      <h2>What We Make For You</h2>
+      <p>One visit, one photo — and a design you can actually use across every platform.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card c-marigold reveal d1">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="14" width="36" height="26" rx="4"/>
+            <path d="M16 14 L20 8 H28 L32 14"/>
+            <circle cx="24" cy="27" r="7"/>
+          </svg>
+        </div>
+        <h3>Shop Photo Shoot</h3>
+        <p>We visit your shop and take clean, well-lit photos of your storefront, products or counter.</p>
+      </div>
+
+      <div class="service-card c-pink reveal d2">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="36" height="36" rx="3"/>
+            <path d="M6 32 L18 20 L26 28 L34 18 L42 28"/>
+            <circle cx="16" cy="14" r="3"/>
+          </svg>
+        </div>
+        <h3>Poster Design</h3>
+        <p>Your photo becomes a sharp poster with your shop name, offers and contact details added in.</p>
+      </div>
+
+      <div class="service-card c-teal reveal d3">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="4" width="24" height="40" rx="5"/>
+            <line x1="20" y1="38" x2="28" y2="38"/>
+            <path d="M18 16 L24 12 L30 16 M24 12 V26"/>
+          </svg>
+        </div>
+        <h3>Social Media Thumbnails</h3>
+        <p>Perfectly sized for Instagram, Facebook and WhatsApp Status — ready to share in one tap.</p>
+      </div>
+
+      <div class="service-card c-indigo reveal d4">
+        <div class="icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 4 L29 18 L44 18 L32 27 L36 42 L24 33 L12 42 L16 27 L4 18 L19 18 Z"/>
+          </svg>
+        </div>
+        <h3>Festival &amp; Sale Banners</h3>
+        <p>Diwali, Eid, Holi or sale season — get a fresh design ready before the rush.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="process" id="how-it-works">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">How It Works</p>
+      <h2>Three Steps. Same Day.</h2>
+      <p>No software to learn, no files to send — just message us and we take care of the rest.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal d1">
+        <span class="num">01</span>
+        <h3>Call or Message</h3>
+        <p>Tell us your shop name, location and what you'd like a photo of.</p>
+      </div>
+      <div class="step reveal d2">
+        <span class="num">02</span>
+        <h3>We Visit &amp; Shoot</h3>
+        <p>Our team comes to your shop at a convenient time and takes the photos.</p>
+      </div>
+      <div class="step reveal d3">
+        <span class="num">03</span>
+        <h3>Design, Delivered</h3>
+        <p>We design your poster or thumbnail and send it straight to your WhatsApp — usually the same day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Made For Shops Like Yours</p>
+      <h2>Every Business Gets The Poster Treatment</h2>
+      <p>A look at the kind of designs MPS Studio creates for different shops.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-card reveal d1">
+        <div class="gallery-art">
+          <svg viewBox="0 0 300 160">
+            <rect width="300" height="160" fill="#FFB400"/>
+            <g stroke="#1B1B3A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+              <path d="M12,12 L12,28 M12,12 L28,12"/>
+              <path d="M288,12 L288,28 M288,12 L272,12"/>
+              <path d="M12,148 L12,132 M12,148 L28,148"/>
+              <path d="M288,148 L288,132 M288,148 L272,148"/>
+            </g>
+            <path d="M110,70 L190,70 L178,120 L122,120 Z" fill="#1B1B3A"/>
+            <path d="M122,70 Q150,40 178,70" fill="none" stroke="#1B1B3A" stroke-width="6"/>
+            <line x1="132" y1="82" x2="128" y2="110" stroke="#FFB400" stroke-width="3"/>
+            <line x1="150" y1="82" x2="150" y2="110" stroke="#FFB400" stroke-width="3"/>
+            <line x1="168" y1="82" x2="172" y2="110" stroke="#FFB400" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="content">
+          <h3>Kirana / General Store</h3>
+          <p>Daily-offer posters and price boards that bring walk-ins through the door.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal d2">
+        <div class="gallery-art">
+          <svg viewBox="0 0 300 160">
+            <rect width="300" height="160" fill="#FF4172"/>
+            <g stroke="#FFF6E5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+              <path d="M12,12 L12,28 M12,12 L28,12"/>
+              <path d="M288,12 L288,28 M288,12 L272,12"/>
+              <path d="M12,148 L12,132 M12,148 L28,148"/>
+              <path d="M288,148 L288,132 M288,148 L272,148"/>
+            </g>
+            <path d="M120,55 L138,46 H162 L180,55 L196,75 L180,90 L170,80 L170,125 H130 L130,80 L120,90 L104,75 Z" fill="#FFF6E5"/>
+          </svg>
+        </div>
+        <div class="content">
+          <h3>Fashion &amp; Clothing</h3>
+          <p>New-arrival and sale thumbnails ready for Instagram posts and Reels covers.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal d3">
+        <div class="gallery-art">
+          <svg viewBox="0 0 300 160">
+            <rect width="300" height="160" fill="#1FBFAF"/>
+            <g stroke="#FFF6E5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+              <path d="M12,12 L12,28 M12,12 L28,12"/>
+              <path d="M288,12 L288,28 M288,12 L272,12"/>
+              <path d="M12,148 L12,132 M12,148 L28,148"/>
+              <path d="M288,148 L288,132 M288,148 L272,148"/>
+            </g>
+            <rect x="125" y="40" width="50" height="90" rx="8" fill="#FFF6E5"/>
+            <rect x="142" y="48" width="16" height="4" rx="2" fill="#1FBFAF"/>
+            <circle cx="150" cy="118" r="5" fill="#1FBFAF"/>
+            <g transform="translate(186,52) rotate(35)">
+              <rect x="-4" y="0" width="8" height="55" rx="3" fill="#FFF6E5"/>
+              <rect x="-9" y="-12" width="18" height="14" rx="3" fill="#FFF6E5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="content">
+          <h3>Mobile &amp; Electronics Repair</h3>
+          <p>Service-rate posters and "we repair this" boards for the counter.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal d4">
+        <div class="gallery-art">
+          <svg viewBox="0 0 300 160">
+            <rect width="300" height="160" fill="#2C2C56"/>
+            <g stroke="#FFF6E5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+              <path d="M12,12 L12,28 M12,12 L28,12"/>
+              <path d="M288,12 L288,28 M288,12 L272,12"/>
+              <path d="M12,148 L12,132 M12,148 L28,148"/>
+              <path d="M288,148 L288,132 M288,148 L272,148"/>
+            </g>
+            <g stroke="#FFF6E5" stroke-width="5" fill="none" stroke-linecap="round">
+              <line x1="120" y1="50" x2="185" y2="115"/>
+              <line x1="185" y1="50" x2="120" y2="115"/>
+              <circle cx="116" cy="50" r="9"/>
+              <circle cx="116" cy="115" r="9"/>
+            </g>
+          </svg>
+        </div>
+        <div class="content">
+          <h3>Beauty Salon</h3>
+          <p>Service menus and offer posters for the window and social pages.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal d1">
+        <div class="gallery-art">
+          <svg viewBox="0 0 300 160">
+            <rect width="300" height="160" fill="#FF4172"/>
+            <g stroke="#1B1B3A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.25">
+              <path d="M12,12 L12,28 M12,12 L28,12"/>
+              <path d="M288,12 L288,28 M288,12 L272,12"/>
+              <path d="M12,148 L12,132 M12,148 L28,148"/>
+              <path d="M288,148 L288,132 M288,148 L272,148"/>
+            </g>
+            <path d="M120,95 L180,95 L172,128 L128,128 Z" fill="#1B1B3A"/>
+            <path d="M120,95 Q150,50 180,95 Z" fill="#1B1B3A"/>
+            <circle cx="150" cy="52" r="7" fill="#FF4172"/>
+          </svg>
+        </div>
+        <div class="content">
+          <h3>Sweets &amp; Bakery</h3>
+          <p>Festival sweets posters that look as good as they taste.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal d2">
+        <div class="gallery-art">
+          <svg viewBox="0 0 300 160">
+            <rect width="300" height="160" fill="#1FBFAF"/>
+            <g stroke="#1B1B3A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.25">
+              <path d="M12,12 L12,28 M12,12 L28,12"/>
+              <path d="M288,12 L288,28 M288,12 L272,12"/>
+              <path d="M12,148 L12,132 M12,148 L28,148"/>
+              <path d="M288,148 L288,132 M288,148 L272,148"/>
+            </g>
+            <rect x="118" y="65" width="64" height="55" fill="#1B1B3A"/>
+            <rect x="144" y="65" width="12" height="55" fill="#1FBFAF"/>
+            <rect x="118" y="86" width="64" height="12" fill="#1FBFAF"/>
+            <path d="M150,65 Q132,45 114,58 Q132,70 150,65 Z" fill="#1B1B3A"/>
+            <path d="M150,65 Q168,45 186,58 Q168,70 150,65 Z" fill="#1B1B3A"/>
+          </svg>
+        </div>
+        <div class="content">
+          <h3>Stationery &amp; Gifts</h3>
+          <p>Back-to-school and gifting posters for every season.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY MPS ============ -->
+<section class="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-item reveal d1">
+        <h3>We Come To You</h3>
+        <p>No need to send files or photos — we visit your shop with our camera.</p>
+      </div>
+      <div class="why-item reveal d2">
+        <h3>Same-Day Delivery</h3>
+        <p>Most designs land on your WhatsApp the same day, ready to post.</p>
+      </div>
+      <div class="why-item reveal d3">
+        <h3>Built For Social &amp; Print</h3>
+        <p>Sized right for Instagram, WhatsApp Status, Facebook and signboards.</p>
+      </div>
+      <div class="why-item reveal d4">
+        <h3>One Flat Price</h3>
+        <p>₹50 per photo. Always. No hidden charges, no packages to decode.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>One Price. No Surprises.</h2>
+    </div>
+
+    <div class="pricing-card reveal">
+      <div class="pricing-sticker">
+        <span class="amount">₹50</span>
+        <span class="label">PER PHOTO</span>
+      </div>
+      <div>
+        <ul class="pricing-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            On-location photo shoot at your shop
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            Custom poster or thumbnail design
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            Ready for Instagram, Facebook &amp; WhatsApp Status
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            Delivered to your phone the same day
+          </li>
+        </ul>
+        <p class="pricing-note">Need more than one design? Ask about bundle pricing for 5+ photos.</p>
+        <a href="https://wa.me/919802402401?text=Hi%20Mohit!%20I%27d%20like%20to%20book%20a%20shoot%20for%20my%20shop." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2H14l-6 5v-5H6a2 2 0 0 1 -2-2V10a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="20" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>
+          Book Your Shoot
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / MEET MOHIT ============ -->
+<section class="about">
+  <div class="container about-inner">
+    <div class="about-avatar reveal">
+      <svg viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="70" fill="#FFB400"/>
+        <path d="M22,132 Q70,82 118,132 Z" fill="#1B1B3A"/>
+        <circle cx="70" cy="56" r="22" fill="#1B1B3A"/>
+        <rect x="53" y="66" width="34" height="24" rx="4" fill="#FFF6E5"/>
+        <rect x="64" y="60" width="14" height="6" fill="#FFF6E5"/>
+        <circle cx="70" cy="79" r="8" fill="#1B1B3A"/>
+        <circle cx="70" cy="79" r="3" fill="#FFB400"/>
+      </svg>
+    </div>
+    <div class="about-text reveal">
+      <h2>Meet Mohit</h2>
+      <p>
+        MPS Studio is run by Mohit — a local designer who noticed too many great shops were stuck
+        using blurry, years-old photos online. Now Mohit visits shops across Hodal, Bhidkui and nearby villages with his camera,
+        and turns one quick photo into a poster your shop can actually be proud of.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Get In Touch</p>
+      <h2>Let's Get Your Shop Noticed</h2>
+      <p class="lead">Message us on WhatsApp with your shop name and location — we'll schedule a visit.</p>
+
+      <a href="https://wa.me/919802402401?text=Hi%20Mohit!%20I%27d%20like%20to%20book%20a%20shoot%20for%20my%20shop." target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2H14l-6 5v-5H6a2 2 0 0 1 -2-2V10a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="20" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>
+        Message Mohit on WhatsApp
+      </a>
+
+      <div class="contact-info">
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h2l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v2a2 2 0 0 1-2 2A16 16 0 0 1 3 5z"/></svg>
+          <span>+91 98024 02401</span>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Village Bhidkui, Hodal (Haryana) — visiting shops in nearby villages</span>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2H14l-6 5v-5H6a2 2 0 0 1 -2-2V10a2 2 0 0 1 2-2z" transform="translate(-2,-2) scale(0.85)"/></svg>
+          <span>@mps.studio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="#home" class="logo">
+      <span class="mark">MPS STUDIO</span>
+      <span class="sub">Mohit Poster Studio</span>
+    </a>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2026 MPS Studio — Mohit Poster Studio. All designs created on-site for local businesses.</p>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP BUTTON ============ -->
+<a href="https://wa.me/919802402401?text=Hi%20Mohit!%20I%27d%20like%20to%20book%20a%20shop%20photo%20shoot." target="_blank" rel="noopener" class="float-btn" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2H14l-6 5v-5H6a2 2 0 0 1 -2-2V10a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="20" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>
+</a>
+
+<script>
+  // Scroll progress bar
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress);
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Before / After compare slider
+  const range = document.getElementById('compareRange');
+  const after = document.getElementById('compareAfter');
+  const handle = document.getElementById('compareHandle');
+  function updateCompare(val){
+    after.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    handle.style.left = val + '%';
+  }
+  range.addEventListener('input', e => updateCompare(e.target.value));
+  updateCompare(range.value);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
